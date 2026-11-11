@@ -1,0 +1,15 @@
+
+> mcp-ch41-remote-care-platform-reliability-desk@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-gIGaQb
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 118ms
+ ✓ src/learning.test.tsx (10 tests) 240ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:39:21
+   Duration  1.22s (environment 44%, transform 19%, tests 17%, setup 13%, import 7%, worker 1%)
+

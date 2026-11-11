@@ -1,0 +1,171 @@
+{
+  "chapter": 41,
+  "title": "Remote Care Platform Reliability Desk",
+  "concept": "MCP Observability, SRE, Incident Response and Operational Excellence",
+  "domain": "Telemedicine Operations",
+  "policy": "Use synthetic data never expose patient identifiers in telemetry connect alert to runbook and postmortem.",
+  "entities": [
+    "Incident",
+    "service",
+    "trace",
+    "SLI",
+    "alert",
+    "runbook action"
+  ],
+  "capabilities": [
+    {
+      "name": "incident_dashboard",
+      "description": "Incident dashboard",
+      "server": "primary"
+    },
+    {
+      "name": "trace_search",
+      "description": "trace search",
+      "server": "primary"
+    },
+    {
+      "name": "slo_burn_alert",
+      "description": "SLO burn alert",
+      "server": "primary"
+    },
+    {
+      "name": "runbook_step_tracking",
+      "description": "runbook step tracking",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "reliability-review",
+  "records": [
+    {
+      "id": "e291d625-5663-4aa5-9aab-d4fc98f5f2eb",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Incident / synthetic alpha",
+      "kind": "Incident",
+      "data": {
+        "incident": "Synthetic reliability incident",
+        "error_rate": 0.004,
+        "slo": 0.999,
+        "runbook": [
+          "Check dependency health",
+          "Review trace correlation",
+          "Escalate to human incident lead"
+        ]
+      }
+    },
+    {
+      "id": "756420a4-8f19-4480-9aa1-20785bc7e796",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Incident / synthetic beta",
+      "kind": "Incident",
+      "data": {
+        "incident": "Synthetic reliability incident",
+        "error_rate": 0.004,
+        "slo": 0.999,
+        "runbook": [
+          "Check dependency health",
+          "Review trace correlation",
+          "Escalate to human incident lead"
+        ]
+      }
+    },
+    {
+      "id": "9b8d24f3-9df8-4c75-bd05-786485cafb43",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Incident / synthetic alpha",
+      "kind": "Incident",
+      "data": {
+        "incident": "Synthetic reliability incident",
+        "error_rate": 0.004,
+        "slo": 0.999,
+        "runbook": [
+          "Check dependency health",
+          "Review trace correlation",
+          "Escalate to human incident lead"
+        ]
+      }
+    },
+    {
+      "id": "fac72f47-cb6d-4c8a-b218-5e16cb598fc9",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Incident / synthetic beta",
+      "kind": "Incident",
+      "data": {
+        "incident": "Synthetic reliability incident",
+        "error_rate": 0.004,
+        "slo": 0.999,
+        "runbook": [
+          "Check dependency health",
+          "Review trace correlation",
+          "Escalate to human incident lead"
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "trace": "opaque-trace-demo"
+  },
+  "denied_parameters": {
+    "trace": "patient@example.test"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "trace": {
+        "type": "string",
+        "default": "opaque-trace-demo",
+        "maxLength": 128
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "incident": {
+        "type": "string"
+      },
+      "error_rate": {
+        "type": "number"
+      },
+      "slo": {
+        "type": "number"
+      },
+      "runbook": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "incident",
+      "error_rate",
+      "slo",
+      "runbook"
+    ]
+  },
+  "ui_port": 5214,
+  "api_port": 8041,
+  "accent": "#9d4c32",
+  "personas": [
+    "SRE",
+    "service owner",
+    "operations commander"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
